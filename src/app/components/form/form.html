@@ -1,0 +1,56 @@
+<form [formGroup]="formGroup" class="m-5" (ngSubmit)="submit()">
+@if (flag){
+<div class="alert alert-danger" role="alert">
+    Invalid data
+</div>
+}
+  <div class="mb-3">
+    <label for="exampleInputEmail1" class="form-label">Email address</label>
+    <input type="email" formControlName="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
+  </div>
+  @if (formGroup.controls['email'].invalid && formGroup.controls['email'].touched){
+    @if(formGroup.controls['email'].hasError("required")){
+    <p class="text-danger">Email is required!!!</p>
+  }
+  @if (formGroup.controls['email'].hasError("pattern")){
+  <p class="text-danger">invalid email format</p>
+  }
+  }
+  <div class="mb-3">
+    <label for="exampleInputEmail1" class="form-label">Name</label>
+    <input type="text" formControlName="name" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
+  </div>
+  @if (formGroup.controls['name'].invalid && formGroup.controls['name'].touched){
+    @if(formGroup.controls['name'].hasError("required")){
+    <p class="text-danger">name is required!!!</p>
+  }
+  @if (formGroup.controls['name'].hasError("minlength")){
+  <p class="text-danger">name must be at least 2 charachters</p>
+  }
+  }
+  <div class="mb-3">
+    <label for="exampleInputPassword1" class="form-label">Password</label>
+    <input type="password" formControlName="password" class="form-control" id="exampleInputPassword1">
+  </div>
+  @if (formGroup.controls['password'].invalid && formGroup.controls['password'].touched){
+    @if(formGroup.controls['password'].hasError("required")){
+    <p class="text-danger">password is required!!!</p>
+  }
+  @if (formGroup.controls['password'].hasError("minlength")){
+  <p class="text-danger">password must be at least 8 charachters</p>
+  }
+  }
+  <div class="mb-3">
+    <label for="exampleInputPassword1" class="form-label">Phone number</label>
+    <input type="tel" formControlName="phoneNumber" class="form-control" id="exampleInputPassword1">
+  </div>
+  @if (formGroup.controls['phoneNumber'].invalid && formGroup.controls['phoneNumber'].touched){
+    @if(formGroup.controls['phoneNumber'].hasError("required")){
+    <p class="text-danger">phone number is required!!!</p>
+  }
+  @if (formGroup.controls['phoneNumber'].hasError("pattern")){
+  <p class="text-danger">Please Enter a valid number</p>
+  }
+  }
+  <button type="submit" class="btn btn-primary">Submit</button>
+</form>
